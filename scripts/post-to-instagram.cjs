@@ -4,7 +4,7 @@
  */
 
 const https = require('https');
-const { ensureEnvsOrSkip, fetchLatestArticle, skipIfStale, getPostText } = require('./lib/sns-common.cjs');
+const { ensureEnvsOrSkip, fetchLatestArticle, skipIfStale, getPostText, alreadyPosted } = require('./lib/sns-common.cjs');
 
 process.on('uncaughtException', (e) => {
   console.error('[IG/FB投稿] 予期せぬエラー:', e.message);
@@ -100,8 +100,30 @@ async function main() {
     const postText = getPostText(article.id);
     const defaultHashtags = generateHashtags(article.title);
 
+    // 記事の更新通知でも起動するため、媒体ごとに投稿済みかを実データで確かめる（sns-common.cjs の alreadyPosted 参照）
+    const igDone = await alreadyPosted({
+      listUrl: `https://graph.facebook.com/v25.0/${igId}/media?fields=caption&limit=15&access_token=${token}`,
+      pickTexts: (b) => (b.data || []).map((m) => m.caption),
+      articleUrl, logTag: '[IG投稿]',
+    });
+    const fbDone = process.env.IG_ONLY === '1' ? true : await alreadyPosted({
+      listUrl: `https://graph.facebook.com/v25.0/${fbId}/posts?fields=message&limit=15&access_token=${token}`,
+      pickTexts: (b) => (b.data || []).map((p) => p.message),
+      articleUrl, logTag: '[FB投稿]',
+    });
+    if (process.env.SNS_DRY_RUN === '1') {
+      console.log(`[IG/FB投稿] DRY RUN: 投稿済みチェック IG=${igDone ? '済' : '未'} / FB=${fbDone ? '済' : '未'}（投稿はしない）`);
+      return;
+    }
+    if (igDone && fbDone) {
+      console.log(`[IG/FB投稿] 既に投稿済み (ID: ${article.id}) のためスキップします`);
+      return;
+    }
+
     // ===== Instagram =====
-    try {
+    if (igDone) {
+      console.log(`[IG投稿] 既に投稿済み (ID: ${article.id}) のためスキップします`);
+    } else try {
       console.log(`[IG投稿] 画像URL: ${imageUrl}`);
       const igCaption = postText
         ? `${postText.body}\n\n記事はこちら→プロフィールのリンクから\n🔗 ${articleUrl}\n\n${postText.hashtags}`
@@ -137,6 +159,8 @@ async function main() {
     // ===== Facebook =====
     if (process.env.IG_ONLY === '1') {
       console.log('[FB投稿] IG_ONLY=1 のためFBスキップ');
+    } else if (fbDone) {
+      console.log(`[FB投稿] 既に投稿済み (ID: ${article.id}) のためスキップします`);
     } else {
       try {
         const fbMessage = postText

@@ -11,7 +11,7 @@
 
 const { URLSearchParams } = require('url');
 const { loadEnvLocal, ensureEnvsOrSkip, fetchLatestArticle, skipIfStale,
-        getPostText, httpsPostJson, httpsPostForm } = require('./lib/sns-common.cjs');
+        getPostText, httpsPostJson, httpsPostForm, alreadyPosted } = require('./lib/sns-common.cjs');
 
 // .env.local を手動読み込み（dotenv不要・gbpのみの従来挙動）
 loadEnvLocal();
@@ -123,6 +123,25 @@ async function main() {
   const articleUrl = `${siteUrl}/blog/${article.id}`;
   // コミット済みサムネを使用（eyecatchの0バイト不調に強い）。全記事分コミット済みが運用前提。
   const imageUrl = `${siteUrl}/blog-thumbnails/${article.id}.jpg`;
+
+  // 記事の更新通知でも起動するため、GBP上の直近の投稿に同じ記事URLがあれば投稿しない。
+  // 上の getLastPostedId() はローカルファイル記録で、Actions では毎回消えるため効かない。
+  const listAccount = process.env.GBP_ACCOUNT_ID.replace(/^\/+|\/+$/g, '');
+  const listLocation = process.env.GBP_LOCATION_ID.replace(/^\/+|\/+$/g, '');
+  const posted = await alreadyPosted({
+    listUrl: `https://mybusiness.googleapis.com/v4/${listAccount}/${listLocation}/localPosts?pageSize=15`,
+    headers: { Authorization: `Bearer ${accessToken}` },
+    pickTexts: (b) => (b.localPosts || []).flatMap((p) => [p.callToAction?.url, p.summary]),
+    articleUrl, logTag: '[GBP投稿]',
+  });
+  if (process.env.SNS_DRY_RUN === '1') {
+    console.log(`[GBP投稿] DRY RUN: 投稿済みチェック ${posted ? '済' : '未'}（投稿はしない）`);
+    process.exit(0);
+  }
+  if (posted) {
+    console.log(`[GBP投稿] 既に投稿済み (ID: ${article.id}) のためスキップします`);
+    process.exit(0);
+  }
 
   const postBody = {
     languageCode: 'ja',

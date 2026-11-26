@@ -7,6 +7,13 @@ on:
     types: [microcms-publish]
   workflow_dispatch:
 
+# 短時間に何本も起動したら、最後の1本だけを完走させる（後から起動した方が最新の内容でビルドする）。
+# ただし push で起動した回は、実行中の回を止めずに待つ。実行中の回が CMS の通知で起動していて
+# SNS 投稿の途中だと、push の回は投稿しないので投稿が落ちてしまうため（2026-11、SNS 投稿をまとめた時）。
+concurrency:
+  group: deploy
+  cancel-in-progress: ${{ github.event_name != 'push' }}
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -32,3 +39,52 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx wrangler deploy
+
+      # ── SNS 投稿（Instagram / Facebook / GBP）──────────────────────
+      # 以前は sns-post.yml で別ジョブとして並列に走らせていたが、
+      # Actions の無料枠の節約のためデプロイと同じジョブにまとめた（ジョブごとに分単位で切り上げて数えられるため。2026-11）。
+      # ・CMS の通知（repository_dispatch: microcms-publish）のときだけ投稿する。push・手動では投稿しない
+      #   （手動で投稿したいときは sns-post.yml を workflow_dispatch で実行する）
+      # ・この通知は記事の「更新」でも来る。投稿するのは「公開から上限分以内の最新記事」だけで、
+      #   二重投稿は各スクリプトの「媒体の直近投稿に同じ記事URLがあればスキップ」で防いでいる
+      # ・デプロイの後に置き、ページが出来てから投稿する。デプロイが失敗したら投稿しない
+      #   （直したら「Re-run jobs」でデプロイと投稿をまとめてやり直せる）
+      # ・IG/FB が失敗しても GBP は試す。どちらかが失敗したら最後のステップでジョブを失敗にする
+      - name: Post to Instagram & Facebook
+        id: ig
+        if: github.event_name == 'repository_dispatch'
+        continue-on-error: true
+        env:
+          MICROCMS_SERVICE_DOMAIN: ${{ secrets.MICROCMS_SERVICE_DOMAIN }}
+          MICROCMS_API_KEY: ${{ secrets.MICROCMS_API_KEY }}
+          MICROCMS_API_ID: ${{ secrets.MICROCMS_API_ID }}
+          IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
+          IG_PAGE_ACCESS_TOKEN: ${{ secrets.IG_PAGE_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+          SNS_HASHTAGS_IG: ${{ secrets.SNS_HASHTAGS_IG }}
+          SNS_POST_MAX_MINUTES: ${{ secrets.SNS_POST_MAX_MINUTES }}
+        run: node scripts/post-to-instagram.cjs
+
+      - name: Post to Google Business Profile
+        id: gbp
+        if: github.event_name == 'repository_dispatch'
+        continue-on-error: true
+        env:
+          MICROCMS_SERVICE_DOMAIN: ${{ secrets.MICROCMS_SERVICE_DOMAIN }}
+          MICROCMS_API_KEY: ${{ secrets.MICROCMS_API_KEY }}
+          MICROCMS_API_ID: ${{ secrets.MICROCMS_API_ID }}
+          GBP_CLIENT_ID: ${{ secrets.GBP_CLIENT_ID }}
+          GBP_CLIENT_SECRET: ${{ secrets.GBP_CLIENT_SECRET }}
+          GBP_REFRESH_TOKEN: ${{ secrets.GBP_REFRESH_TOKEN }}
+          GBP_ACCOUNT_ID: ${{ secrets.GBP_ACCOUNT_ID }}
+          GBP_LOCATION_ID: ${{ secrets.GBP_LOCATION_ID }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+          SNS_POST_MAX_MINUTES: ${{ secrets.SNS_POST_MAX_MINUTES }}
+        run: node scripts/post-to-gbp.cjs
+
+      - name: SNS 投稿の失敗を知らせる
+        if: steps.ig.outcome == 'failure' || steps.gbp.outcome == 'failure'
+        run: |
+          echo "SNS 投稿に失敗しました（IG/FB: ${{ steps.ig.outcome }} / GBP: ${{ steps.gbp.outcome }}）。上のログを確認してください"
+          exit 1

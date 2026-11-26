@@ -1,11 +1,27 @@
 name: SNS Auto Post
 
-# microCMS で記事が公開されると repository_dispatch(microcms-publish) が飛んできて起動する。
-# デプロイは deploy.yml が別途走る（ビルド失敗を検知できるよう分離している）。
+# 手動実行専用。CMS の公開での自動投稿は deploy.yml の中で行う
+# （Actions の無料枠の節約のため、デプロイと同じジョブにまとめた。2026-11）。
+# ここに repository_dispatchを戻すと、deploy.yml と二重に投稿処理が走るので戻さないこと。
 on:
-  repository_dispatch:
-    types: [microcms-publish]
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '投稿せず、投稿済みチェックの結果だけを確認する'
+        type: boolean
+        default: false
+      article_id:
+        description: '投稿する記事のID（空なら最新記事）。止まって投稿されなかった記事を後から出すとき用。投稿済みの媒体は自動でスキップ'
+        type: string
+        default: ''
+
+concurrency:
+  group: sns-auto-post
+  cancel-in-progress: false
+
+env:
+  SNS_DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+  SNS_ARTICLE_ID: ${{ inputs.article_id }}
 
 jobs:
   post:

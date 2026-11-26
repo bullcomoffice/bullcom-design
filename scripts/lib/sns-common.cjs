@@ -38,6 +38,15 @@ function ensureEnvsOrSkip(requiredEnvs, logTag) {
 function fetchLatestArticle(fields) {
   const domain = process.env.MICROCMS_SERVICE_DOMAIN;
   const apiKey = process.env.MICROCMS_API_KEY;
+  // 手動実行で記事IDを指定したときはその記事を投稿する（2026-10-26: GitHub Actions が止まって投稿されなかった記事を後から出すため）
+  const target = (process.env.SNS_ARTICLE_ID || '').trim();
+  if (target) {
+    const one = `https://${domain}.microcms.io/api/v1/blogs/${encodeURIComponent(target)}?fields=${fields}`;
+    return httpsGetJson(one, { 'X-MICROCMS-API-KEY': apiKey }).then((res) => {
+      if (res.status !== 200 || !res.body?.id) throw new Error(`microCMS取得失敗（記事指定 ${target}）: ${res.status}`);
+      return res.body;
+    });
+  }
   const url = `https://${domain}.microcms.io/api/v1/blogs?limit=1&orders=-publishedAt&fields=${fields}`;
   return httpsGetJson(url, { 'X-MICROCMS-API-KEY': apiKey }).then((res) => {
     if (res.status !== 200 || !res.body.contents?.length) {
@@ -53,6 +62,10 @@ function fetchLatestArticle(fields) {
  * 従来式が異なるため、呼び出し側で算出して渡す。
  */
 function skipIfStale(article, maxMinutes, logTag) {
+  if ((process.env.SNS_ARTICLE_ID || '').trim()) {
+    console.log(`${logTag} 記事指定の手動実行のため、公開からの経過時間の確認は省略`);
+    return;
+  }
   const publishedAt = new Date(article.publishedAt);
   const minutes = (Date.now() - publishedAt) / 60000;
   console.log(`${logTag} 公開からの経過時間: ${Math.round(minutes)}分 (上限: ${maxMinutes}分)`);
@@ -151,7 +164,36 @@ function httpsPostForm(url, body) {
   });
 }
 
+/**
+ * 媒体側の最近の投稿一覧に、この記事のURLが既に含まれているかを確かめる。
+ *
+ * 2026-11 に SNS 投稿を deploy.yml と同じジョブにまとめたため、microCMS の「公開」だけでなく
+ * 「更新」の通知（repository_dispatch: microcms）でも投稿処理が走る。投稿するのは更新された記事
+ * ではなく「公開から上限分以内の最新記事」なので、チェックがないと記事の公開直後に何か編集する
+ * たびに同じ記事が重複投稿される（bullcom-security で 2026-08〜09 に実際に計8回起きた）。
+ * ローカルファイルでの記録は Actions の実行ごとに消えるため効かない。媒体の実データで判定する。
+ *
+ * 確認自体に失敗したときは従来どおり投稿する（本来の新着投稿を取りこぼさないため）。
+ * @returns {Promise<boolean>} 投稿済みなら true
+ */
+async function alreadyPosted({ listUrl, headers = {}, pickTexts, articleUrl, logTag }) {
+  try {
+    const res = await httpsGetJson(listUrl, headers);
+    if (res.status !== 200) {
+      console.log(`${logTag} ⚠️ 投稿済みチェック失敗 (HTTP ${res.status})。従来どおり投稿を続行`);
+      return false;
+    }
+    const texts = pickTexts(res.body) || [];
+    const hit = texts.some((t) => typeof t === 'string' && t.includes(articleUrl));
+    console.log(`${logTag} 投稿済みチェック: 直近${texts.length}件中 ${hit ? '該当あり' : '該当なし'}`);
+    return hit;
+  } catch (e) {
+    console.log(`${logTag} ⚠️ 投稿済みチェックでエラー (${e.message})。従来どおり投稿を続行`);
+    return false;
+  }
+}
+
 module.exports = {
   loadEnvLocal, ensureEnvsOrSkip, fetchLatestArticle, skipIfStale,
-  getPostText, httpsGetJson, httpsPostJson, httpsPostForm,
+  getPostText, httpsGetJson, httpsPostJson, httpsPostForm, alreadyPosted,
 };
