@@ -6,9 +6,10 @@ import SectionHead from "@/components/ui/SectionHead";
 import { GRAPHIC_PRICES, HP_PRICES, LINE_URL, PHONE_TEL, SUBSC_PLANS } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "料金プラン",
+  // 対策台帳 A-21: 地域の手がかりとして「神戸」を title・description に入れる
+  title: "料金プラン（神戸のホームページ制作）",
   description:
-    "BULLCOM designの料金一覧。LP制作3万円〜、HP制作20万円〜、HPリニューアル15万円〜、EC構築30万円〜。保守サポートは月5,000円〜。他社で制作したサイトの保守・無料診断も承ります。",
+    "神戸市西区のBULLCOM designの料金一覧。LP制作3万円〜、HP制作20万円〜、HPリニューアル15万円〜、EC構築30万円〜。保守サポートは月5,000円〜。他社で制作したサイトの保守・無料診断も承ります。",
   alternates: { canonical: "/price" },
 };
 
@@ -64,9 +65,12 @@ export default function PricePage() {
               </div>
             ))}
           </div>
-          <div className="mt-8 text-center">
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link href="/services/web" className="btn btn-ghost px-6 py-3 text-sm">
               ホームページ制作の内容を見る
+            </Link>
+            <Link href="/services/lp" className="btn btn-ghost px-6 py-3 text-sm">
+              LP制作 3万円に含まれるもの
             </Link>
           </div>
         </div>

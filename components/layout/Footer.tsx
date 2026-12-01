@@ -62,6 +62,10 @@ export default function Footer() {
               {service.pageTitle}
             </Link>
           ))}
+          {/* 対策台帳 A-21。SERVICES の外の専用ページ */}
+          <Link href="/services/lp" className="transition hover:text-[var(--text)]">
+            LP制作（3万円〜）
+          </Link>
         </nav>
 
         <nav className="mt-6 flex flex-wrap gap-x-7 gap-y-3 border-t border-[var(--border)] pt-6 text-sm text-[var(--text-soft)]">

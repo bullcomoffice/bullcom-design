@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/", 1.0, "weekly"),
     page("/services", 0.9, "monthly"),
     ...SERVICES.map((s) => page(`/services/${s.slug}`, 0.8, "monthly")),
+    page("/services/lp", 0.8, "monthly"), // 対策台帳 A-21（SERVICES の外の専用ページ）
     page("/price", 0.9, "monthly"),
     page("/works", 0.8, "monthly"),
     page("/blog", 0.8, "weekly"),

@@ -211,6 +211,8 @@ export type ServiceDetail = {
   summary: string;
   points: string[];
   price?: string;
+  /** 専用ページがあるとき（例: LP制作 → /services/lp。対策台帳 A-21） */
+  href?: string;
   /** public/icons/service-{icon}.png を CSS マスクとして使う（色はサービスカラーに連動） */
   icon: string;
 };
@@ -233,6 +235,8 @@ export type Service = {
   details: ServiceDetail[];
   /** こんな方におすすめ */
   recommended: string[];
+  /** 進め方の説明（任意）。検索されている「〜の作り方」に答える（対策台帳 A-22） */
+  steps?: { heading: string; items: { title: string; text: string }[] };
   heroImage: string;
   heroAlt: string;
   icon: ReactNode;
@@ -285,9 +289,10 @@ export const SERVICES: Service[] = [
         points: [
           "問い合わせ・申し込みへの導線に特化した構成",
           "広告出稿に合わせた短納期のご相談も可能",
-          "フォーム設置・計測タグの設定に対応",
+          "お問い合わせフォーム・アクセス解析の設置込み",
         ],
         price: "3万円〜",
+        href: "/services/lp",
       },
       {
         name: "HPリニューアル",
@@ -476,6 +481,27 @@ export const SERVICES: Service[] = [
       "新しく事業やお店を始めるので、最初から世界観を固めたい",
       "外注先に渡せるデザインのルールがほしい",
     ],
+    steps: {
+      heading: "ブランドコンセプトの作り方（4つのステップ）",
+      items: [
+        {
+          title: "強みを書き出す",
+          text: "お客様に選ばれた理由、よく褒められること、他社と違うところを、まず言葉にして並べます。小さなことでも構いません。",
+        },
+        {
+          title: "誰に届けるかを決める",
+          text: "いちばん来てほしいお客様を一人思い浮かべ、年齢・仕事・困りごとまで絞ります。届ける相手が決まると、言葉と見た目の方向が決まります。",
+        },
+        {
+          title: "一言にまとめる",
+          text: "強みと届けたい相手をつなぐ一文にします。これがコンセプトです。迷ったときに立ち返る基準になります。",
+        },
+        {
+          title: "色・フォント・言葉に置き換える",
+          text: "コンセプトを、使う色・フォント・写真の雰囲気・言葉づかいに落とし込み、ガイドラインにまとめます。誰が作ってもブレなくなります。",
+        },
+      ],
+    },
     heroImage: "/service-branding.png",
     heroAlt: "カラーパレットや素材見本を並べたブランドのムードボード",
     icon: (

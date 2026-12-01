@@ -153,6 +153,13 @@ export default async function ServiceDetailPage({ params }: Props) {
                       </li>
                     ))}
                   </ul>
+                  {detail.href && (
+                    <div className="mt-6 text-right">
+                      <Link href={detail.href} className="btn btn-ghost px-6 py-3 text-sm">
+                        {detail.name}の内容と料金を詳しく見る
+                      </Link>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
@@ -162,6 +169,28 @@ export default async function ServiceDetailPage({ params }: Props) {
           </p>
         </div>
       </section>
+
+      {/* 進め方（対策台帳 A-22。ある場合だけ） */}
+      {service.steps && (
+        <section className="relative py-16">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <SectionHead en="HOW TO" ja={service.steps.heading} />
+            <ol className="grid gap-4 sm:grid-cols-2">
+              {service.steps.items.map((step, i) => (
+                <li key={step.title} className="glass rounded-2xl p-6">
+                  <p className="flex items-center gap-3">
+                    <span className="font-en text-2xl font-extrabold" style={{ color: service.color }}>
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="font-head text-base font-bold">{step.title}</span>
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--text-soft)]">{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
 
       {/* こんな方におすすめ */}
       <section className="relative overflow-hidden py-16">
