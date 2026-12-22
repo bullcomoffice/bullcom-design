@@ -36,7 +36,9 @@
 - microCMS: メディア14枚アップ → 下書き作成 → 予約（29 は **12/24 9:45**、30〜42 は 1/6〜3/31 の毎週水曜 9:45）。投入中は `SNS_POST_MAX_MINUTES=0`、終了後 60 に戻した
 - 記事ID: 29 joaowrhpgft / 30 rbgijexsd / 31 aajks3vtrn / 32 akh2figd9w / 33 5d3uead6g / 34 ddmun7uyj / 35 6jyjnhf43 /
   36 c5x0yoj8ax / 37 fjg2e808bezy / 38 euh--0c_l6 / 39 hbyclmot0 / 40 lufe26pm960 / 41 dm7-r4kvvm_m / 42 t654yyuq8z
-- `public/blog-thumbnails/{ID}.jpg`・`scripts/sns-post-texts.json` に14件追加。X の投稿文は `scripts/x-scheduled-2026.json` に追記（各公開日 10:00・画像付きの想定。x.com への登録はユーザー確認後）
+- `public/blog-thumbnails/{ID}.jpg`・`scripts/sns-post-texts.json` に14件追加。X の投稿文は `scripts/x-scheduled-2026.json` に追記。ユーザー承認後、x.com（@BULLCOM_co）に14件とも各公開日 10:00・画像付きで予約登録済み。予約一覧の本文ハッシュが json と全件一致することを確認した
+  - 手順: `x.com/compose/post` で dialog 内の file-input に画像 → ClipboardEvent paste で本文 → `scheduleOption` → select 5個（月/日/年/時/分）を native setter＋change → `scheduledConfirmationPrimaryAction` → 日付表示・本文・画像1枚・アカウントを確認してから `tweetButton` を JS click（座標クリックだとハッシュタグ補完を閉じるだけで終わる）
+  - **予約済みポストの本文を部分修正するとき execCommand('insertText') を使うと末尾行が重複して壊れる**。selectAll → paste で全文を入れ直すと正しく直る
 
 ### 2026-10-24: お問い合わせメールに「どのページから来た人か」を載せる（bullcom.org からの横展開）
 
