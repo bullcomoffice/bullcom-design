@@ -25,6 +25,19 @@
 
 ## セッション記録
 
+### 2026-12-23: 2027年3月末までの記事14本を投入（臨時1本＋定期13本）
+
+- ユーザー依頼「来年の3月末までのブログを作成して」。12/30 までは予約済みだったので、**1/6〜3/31 の水曜13枠**を埋めた
+- テーマは月次で決めた3群（9月月次 9章の5本・10月月次の WordPress 系4本・11月月次の4本）。
+  1月の「LP 3万円の理由」と3月の「3万円の LP で頼めること」が重なるため**1月に1本化**し、3月は「LPとホームページ、最初に作るならどちら」に差し替え（ユーザー判断）
+- LINE「デザインブログネタ」の 12/13 の急ぎネタ（PHP 8.2 のサポート終了・PHP2Shell）は**年内に臨時で出す**判断。
+  10/22 の PHP 記事（脆弱性そのもの）と重ならないよう「8.2 が 12/31 で終わる → バージョンの確かめ方と切り替え前の注意」の切り口に
+- 原稿 `blog-drafts/29`〜`42`（本文657〜827字・h2 各5・タイトル24〜41字・タグ5個・CTA あり）。サムネは gpt-image-2 で背景14枚 → `compose-thumbs.py`
+- microCMS: メディア14枚アップ → 下書き作成 → 予約（29 は **12/24 9:45**、30〜42 は 1/6〜3/31 の毎週水曜 9:45）。投入中は `SNS_POST_MAX_MINUTES=0`、終了後 60 に戻した
+- 記事ID: 29 joaowrhpgft / 30 rbgijexsd / 31 aajks3vtrn / 32 akh2figd9w / 33 5d3uead6g / 34 ddmun7uyj / 35 6jyjnhf43 /
+  36 c5x0yoj8ax / 37 fjg2e808bezy / 38 euh--0c_l6 / 39 hbyclmot0 / 40 lufe26pm960 / 41 dm7-r4kvvm_m / 42 t654yyuq8z
+- `public/blog-thumbnails/{ID}.jpg`・`scripts/sns-post-texts.json` に14件追加。X の投稿文は `scripts/x-scheduled-2026.json` に追記（各公開日 10:00・画像付きの想定。x.com への登録はユーザー確認後）
+
 ### 2026-10-24: お問い合わせメールに「どのページから来た人か」を載せる（bullcom.org からの横展開）
 
 - `lib/visit-source.ts` + `components/seo/VisitSourceTracker.tsx`（layout に配置）で sessionStorage に {landing, referrer, last} を記録。

@@ -142,5 +142,117 @@
   "weight": 233,
   "thumb": "public/blog-thumbnails/59dsjasrcj.jpg",
   "time": "10:00"
+ },
+ {
+  "date": "2026-12-24",
+  "id": "joaowrhpgft",
+  "text": "【お知らせ】PHP 8.2のセキュリティサポートが12月31日で終わります。\n\nWordPressなどPHPで動くサイトは、年明けから新しい脆弱性が直されなくなります。バージョンの確かめ方と、切り替え前の注意をまとめました。\n\nhttps://bullcom.website/blog/joaowrhpgft\n\n#ホームページ制作 #WordPress #PHP",
+  "weight": 259,
+  "thumb": "public/blog-thumbnails/joaowrhpgft.jpg",
+  "time": "10:00"
+ },
+ {
+  "date": "2027-01-06",
+  "id": "rbgijexsd",
+  "text": "【新着】「LPが3万円って、何か抜けていない？」とよく聞かれます。\n\n安くできるのは、1ページ・5セクションまでと範囲を決めているから。3万円に入るもの・入らないものを全部書きました。\n\nhttps://bullcom.website/blog/rbgijexsd\n\n#ホームページ制作 #LP制作 #神戸",
+  "weight": 234,
+  "thumb": "public/blog-thumbnails/rbgijexsd.jpg",
+  "time": "10:00"
+ },
+ {
+  "date": "2027-01-13",
+  "id": "aajks3vtrn",
+  "text": "【新着】ホームページは近くの会社に頼んだほうがいい？\n\n何を載せるか決まっていない段階なら、会って話せる地元の会社のほうが早く進みます。こだわらなくていい場面と、選ぶときの3つの確認点も。\n\nhttps://bullcom.website/blog/aajks3vtrn\n\n#ホームページ制作 #神戸 #明石",
+  "weight": 241,
+  "thumb": "public/blog-thumbnails/aajks3vtrn.jpg",
+  "time": "10:00"
+ },
+ {
+  "date": "2027-01-20",
+  "id": "akh2figd9w",
+  "text": "【新着】Googleマップに出るお店と、出ないお店の違いは？\n\n登録したまま営業時間も写真も古い、というお店は多いです。マップは入り口、ホームページは判断の材料。役割分担をまとめました。\n\nhttps://bullcom.website/blog/akh2figd9w\n\n#ホームページ制作 #Googleマップ #MEO",
+  "weight": 241,
+  "thumb": "public/blog-thumbnails/akh2figd9w.jpg",
+  "time": "10:00"
+ },
+ {
+  "date": "2027-01-27",
+  "id": "5d3uead6g",
+  "text": "【新着】「ホームページに載せる文章が書けない」というご相談はとても多いです。\n\nきれいな文章はいりません。料金・よくある質問・選ばれた理由のメモがあれば、こちらで文章にできます。\n\nhttps://bullcom.website/blog/5d3uead6g\n\n#ホームページ制作 #原稿作成 #中小企業",
+  "weight": 240,
+  "thumb": "public/blog-thumbnails/5d3uead6g.jpg",
+  "time": "10:00"
+ },
+ {
+  "date": "2027-02-03",
+  "id": "ddmun7uyj",
+  "text": "【新着】古くなったホームページ、作り直す？直して使う？\n\nスマホで崩れる、更新できない、プラグインが止まっている。どれかに当てはまれば作り直しのサインです。判断のポイントをまとめました。\n\nhttps://bullcom.website/blog/ddmun7uyj\n\n#ホームページ制作 #リニューアル #中小企業",
+  "weight": 252,
+  "thumb": "public/blog-thumbnails/ddmun7uyj.jpg",
+  "time": "10:00"
+ },
+ {
+  "date": "2027-02-10",
+  "id": "6jyjnhf43",
+  "text": "【新着】WordPressから作り替えると、記事や写真は消えてしまう？\n\n文章・写真・ブログ記事・ドメインはほとんど引き継げます。注意が必要なのはプラグインの機能です。線引きをまとめました。\n\nhttps://bullcom.website/blog/6jyjnhf43\n\n#ホームページ制作 #WordPress #リニューアル",
+  "weight": 248,
+  "thumb": "public/blog-thumbnails/6jyjnhf43.jpg",
+  "time": "10:00"
+ },
+ {
+  "date": "2027-02-17",
+  "id": "c5x0yoj8ax",
+  "text": "【新着】WordPressの「更新があります」、そのままにしていませんか。\n\n更新の多くは、見つかった弱点をふさぐためのもの。止めたままにすると何が起きるか、怖くて触れないときの進め方も。\n\nhttps://bullcom.website/blog/c5x0yoj8ax\n\n#ホームページ制作 #WordPress #セキュリティ",
+  "weight": 246,
+  "thumb": "public/blog-thumbnails/c5x0yoj8ax.jpg",
+  "time": "10:00"
+ },
+ {
+  "date": "2027-02-24",
+  "id": "fjg2e808bezy",
+  "text": "【新着】「小さな会社のサイトは狙われない」は思い込みです。\n\n攻撃の多くは、機械的に弱いところを探して入ってきます。パスワード・古いプラグイン・管理情報、3つの入り口とふさぎ方。\n\nhttps://bullcom.website/blog/fjg2e808bezy\n\n#ホームページ制作 #セキュリティ #中小企業",
+  "weight": 243,
+  "thumb": "public/blog-thumbnails/fjg2e808bezy.jpg",
+  "time": "10:00"
+ },
+ {
+  "date": "2027-03-03",
+  "id": "euh--0c_l6",
+  "text": "【新着】初めてのホームページは何ページ必要？\n\n小さな会社なら、トップ・サービス・料金・会社紹介・お問い合わせの5ページで十分です。後から足すと効果的なページも紹介しました。\n\nhttps://bullcom.website/blog/euh--0c_l6\n\n#ホームページ制作 #中小企業 #サイト構成",
+  "weight": 237,
+  "thumb": "public/blog-thumbnails/euh--0c_l6.jpg",
+  "time": "10:00"
+ },
+ {
+  "date": "2027-03-10",
+  "id": "hbyclmot0",
+  "text": "【新着】開いた瞬間、画面いっぱいに写真が広がるトップページ。\n\n旅館・飲食店・美容室・住宅など、雰囲気が選ばれる理由になる業種に向いています。スマホで見切れないコツも。\n\nhttps://bullcom.website/blog/hbyclmot0\n\n#ホームページ制作 #webデザイン #ファーストビュー",
+  "weight": 241,
+  "thumb": "public/blog-thumbnails/hbyclmot0.jpg",
+  "time": "10:00"
+ },
+ {
+  "date": "2027-03-17",
+  "id": "lufe26pm960",
+  "text": "【新着】ブランドコンセプトは大きな会社だけのもの？\n\n小さなお店こそ、一つ決まるだけでホームページやチラシで迷わなくなります。お客様の言葉から拾う、むずかしくない決め方。\n\nhttps://bullcom.website/blog/lufe26pm960\n\n#ホームページ制作 #ブランディング #中小企業",
+  "weight": 238,
+  "thumb": "public/blog-thumbnails/lufe26pm960.jpg",
+  "time": "10:00"
+ },
+ {
+  "date": "2027-03-24",
+  "id": "dm7-r4kvvm_m",
+  "text": "【新着】LPとホームページ、最初に作るならどちら？\n\nしてほしいことが一つならLP、会社そのものを知ってほしいならホームページ。LPから始めて後で広げる進め方もあります。\n\nhttps://bullcom.website/blog/dm7-r4kvvm_m\n\n#ホームページ制作 #LP制作 #中小企業",
+  "weight": 224,
+  "thumb": "public/blog-thumbnails/dm7-r4kvvm_m.jpg",
+  "time": "10:00"
+ },
+ {
+  "date": "2027-03-31",
+  "id": "t654yyuq8z",
+  "text": "【新着】ホームページができたら、公開したことを伝えていますか。\n\n「公開しました」だけより、新しいサイトでできるようになったことを書くのがおすすめです。どこで何を書けばいいか、まとめました。\n\nhttps://bullcom.website/blog/t654yyuq8z\n\n#ホームページ制作 #中小企業 #集客",
+  "weight": 248,
+  "thumb": "public/blog-thumbnails/t654yyuq8z.jpg",
+  "time": "10:00"
  }
 ]
